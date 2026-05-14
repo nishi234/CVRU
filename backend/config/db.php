@@ -3,11 +3,12 @@ require_once __DIR__ . '/cors.php';
 session_start();
 
 $host = 'localhost';
+$port = 3307;
 $user = 'root';
 $pass = '';
 $dbname = 'final_project_ms';
 
-$conn = mysqli_connect($host, $user, $pass, $dbname);
+$conn = mysqli_connect($host, $user, $pass, $dbname, $port);
 if (!$conn) {
   http_response_code(500);
   echo json_encode(['error' => 'DB connection failed: ' . mysqli_connect_error()]);
